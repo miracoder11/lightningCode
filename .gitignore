@@ -42,3 +42,13 @@ docs/plans/
 
 # Excel test files
 *.xlsx
+
+# Credentials and Keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+credentials
+secrets
+.secrets
