@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Lightning Code Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    h1 { color: #4a90d9; }
+    .setting {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      background: #4a90d9;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3a7bc8;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Lightning Code Settings</h1>
+
+  <div class="setting">
+    <label for="serverUrl">Server URL</label>
+    <input type="text" id="serverUrl" value="ws://localhost:8765" />
+  </div>
+
+  <button id="save">Save Settings</button>
+
+  <script src="options.js"></script>
+</body>
+</html>

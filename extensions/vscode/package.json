@@ -1,0 +1,88 @@
+{
+  "name": "lightning-code",
+  "displayName": "Lightning Code - AI Coding Assistant",
+  "description": "An AI-powered coding assistant that helps you write, understand, and improve code",
+  "version": "0.1.0",
+  "publisher": "lightning-code",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lightningCode.chat",
+        "title": "Lightning Code: Open Chat"
+      },
+      {
+        "command": "lightningCode.explain",
+        "title": "Lightning Code: Explain Selected Code"
+      },
+      {
+        "command": "lightningCode.fix",
+        "title": "Lightning Code: Fix Selected Code"
+      },
+      {
+        "command": "lightningCode.optimize",
+        "title": "Lightning Code: Optimize Selected Code"
+      }
+    ],
+    "configuration": {
+      "title": "Lightning Code",
+      "properties": {
+        "lightningCode.serverUrl": {
+          "type": "string",
+          "default": "ws://localhost:8765",
+          "description": "WebSocket server URL"
+        },
+        "lightningCode.autoConnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically connect to server on startup"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "lightningCode.explain",
+          "when": "editorHasSelection",
+          "group": "lightningCode@1"
+        },
+        {
+          "command": "lightningCode.fix",
+          "when": "editorHasSelection",
+          "group": "lightningCode@2"
+        },
+        {
+          "command": "lightningCode.optimize",
+          "when": "editorHasSelection",
+          "group": "lightningCode@3"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

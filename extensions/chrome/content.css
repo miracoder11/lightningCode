@@ -1,0 +1,9 @@
+/* Lightning Code Chrome Extension - Content Styles */
+
+#lightning-code-btn:hover {
+  opacity: 0.9;
+}
+
+#lightning-code-panel * {
+  box-sizing: border-box;
+}
